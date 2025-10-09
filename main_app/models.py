@@ -2,6 +2,18 @@ from django.db import models
 from django.contrib.auth.models import User
 # Create your models here.
 
+class InstructorProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    is_instructor = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = "instructor_profiles"
+
+    def __str__(self):
+        role = "Instructor" if self.is_instructor else "Student"
+        return f"{self.user.username} ({role})"
+
+
 class Course(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
