@@ -28,3 +28,21 @@ class Course(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Lesson(models.Model):
+    title = models.CharField(max_length=255)
+    content = models.TextField(blank=True)
+    chapter_no = models.IntegerField(null=True, blank=True)
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name="lessons"
+    )
+
+    class Meta:
+        db_table = "lessons"
+
+    def __str__(self):
+        prefix = f"Chapter {self.chapter_no} - " if self.chapter_no else ""
+        return f"{prefix}{self.title}"
