@@ -26,6 +26,7 @@ urlpatterns = [
     # Enrollment
     path('enrollments/', views.EnrollmentListView.as_view(), name='enrollment_list'),
     path('enrollments/create/', views.EnrollmentCreateView.as_view(), name='enrollment_create'),
-    
+    path('enrollments/<int:pk>/delete/', views.EnrollmentDeleteView.as_view(), name='enrollment_delete'),
+
 
 ]

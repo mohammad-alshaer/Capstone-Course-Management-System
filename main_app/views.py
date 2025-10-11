@@ -111,4 +111,11 @@ class EnrollmentCreateView(CreateView):
         context = super().get_context_data(**kwargs)
         context['action'] = 'Create'
         return context
+    
+class EnrollmentDeleteView(DeleteView):
+    model = Enrollment
+    template_name = 'enrollments/enrollment-delete.html'
+    success_url = reverse_lazy('enrollment_list')
+
+
 
