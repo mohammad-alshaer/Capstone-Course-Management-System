@@ -100,3 +100,15 @@ class EnrollmentListView(ListView):
     model = Enrollment
     template_name = 'enrollments/enrollment-list.html'
     context_object_name = 'enrollments'
+
+class EnrollmentCreateView(CreateView):
+    model = Enrollment
+    form_class = EnrollmentForm
+    template_name = 'enrollments/enrollment-form.html'
+    success_url = reverse_lazy('enrollment_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['action'] = 'Create'
+        return context
+
