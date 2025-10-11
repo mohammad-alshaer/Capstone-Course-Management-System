@@ -81,3 +81,8 @@ class LessonUpdateView(UpdateView):
         context = super().get_context_data(**kwargs)
         context['action'] = 'Update'
         return context
+
+class LessonDeleteView(DeleteView):
+    model = Lesson
+    template_name = 'lessons/lesson-delete.html'
+    success_url = reverse_lazy('lesson_list')
