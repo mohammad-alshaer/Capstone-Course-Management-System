@@ -1,0 +1,18 @@
+{% extends "main_app/base.html" %}
+
+{% block content %}
+  <h1>{{ action }} Enrollment</h1>
+
+  <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+          {{ field.label_tag }}
+          {{ field }}
+          {% for error in field.errors %}
+              <div class="field-error">{{ error }}</div>
+          {% endfor %}
+      {% endfor %}
+
+      <button type="submit">{{ action }}</button>
+  </form>
+{% endblock content %}
