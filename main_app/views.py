@@ -70,3 +70,14 @@ class LessonCreateView(CreateView):
         context = super().get_context_data(**kwargs)
         context['action'] = 'Create'
         return context
+    
+class LessonUpdateView(UpdateView):
+    model = Lesson
+    form_class = LessonForm
+    template_name = 'lessons/lesson-form.html'
+    success_url = reverse_lazy('lesson_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['action'] = 'Update'
+        return context
