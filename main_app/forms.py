@@ -1,5 +1,5 @@
 from django import forms
-from .models import Course, Lesson
+from .models import Course, Lesson, Enrollment
 
 # Course Form
 class CourseForm(forms.ModelForm):
@@ -25,4 +25,17 @@ class LessonForm(forms.ModelForm):
             'title': {
                 'required': 'Please enter a lesson title.',
             },
+        }
+
+
+
+# Enrollment
+class EnrollmentForm(forms.ModelForm):
+    class Meta:
+        model = Enrollment
+        fields = ['course', 'student']
+
+        error_messages = {
+            'course': {'required': 'Please select a course.'},
+            'student': {'required': 'Please select a student.'},
         }
