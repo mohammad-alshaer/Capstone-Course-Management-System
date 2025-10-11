@@ -11,9 +11,9 @@
     <ul>
       {% for course in courses %}
         <li>
-          <strong>{{ course.title }}</strong> — {{ course.description }}
-          | <a href="{% url 'course_update' course.id %}">Edit</a>
-          | <a href="{% url 'course_delete' course.id %}">Delete</a>
+            <a href="{% url 'course_details' course.id %}">{{ course.title }}</a> — {{ course.description }}
+            | <a href="{% url 'course_update' course.id %}">Edit</a>
+            | <a href="{% url 'course_delete' course.id %}">Delete</a>
         </li>
       {% endfor %}
     </ul>
