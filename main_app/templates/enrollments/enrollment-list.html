@@ -9,11 +9,12 @@
 
   {% if enrollments %}
     <ul>
-      {% for enrollment in enrollments %}
+        {% for enrollment in enrollments %}
         <li>
-          <strong>{{ enrollment.student.username }}</strong> → {{ enrollment.course.title }}
+            <strong>{{ enrollment.student.username }}</strong> → {{ enrollment.course.title }}
+            | <a href="{% url 'enrollment_delete' enrollment.id %}">Unenroll</a>
         </li>
-      {% endfor %}
+        {% endfor %}
     </ul>
   {% else %}
     <p>No enrollments yet.</p>

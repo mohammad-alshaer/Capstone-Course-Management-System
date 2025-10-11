@@ -1,0 +1,17 @@
+{% extends "main_app/base.html" %}
+
+{% block content %}
+  <h1>Unenroll Student</h1>
+
+  <p>
+    Are you sure you want to remove
+    <strong>{{ object.student.username }}</strong>
+    from <strong>{{ object.course.title }}</strong>?
+  </p>
+
+  <form method="post">
+      {% csrf_token %}
+      <button type="submit">Unenroll</button>
+      <a href="{% url 'enrollment_list' %}">Cancel</a>
+  </form>
+{% endblock content %}
