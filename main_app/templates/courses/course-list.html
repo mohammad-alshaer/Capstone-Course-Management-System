@@ -12,6 +12,7 @@
       {% for course in courses %}
         <li>
           <strong>{{ course.title }}</strong> — {{ course.description }}
+          | <a href="{% url 'course_update' course.id %}">Edit</a>
         </li>
       {% endfor %}
     </ul>
