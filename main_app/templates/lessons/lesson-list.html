@@ -9,14 +9,15 @@
 
   {% if lessons %}
     <ul>
-      {% for lesson in lessons %}
+        {% for lesson in lessons %}
         <li>
-          <strong>{{ lesson.title }}</strong> — {{ lesson.course.title }} 
-          {% if lesson.chapter_no %}
+            <strong>{{ lesson.title }}</strong> — {{ lesson.course.title }}
+            {% if lesson.chapter_no %}
             (Chapter {{ lesson.chapter_no }})
-          {% endif %}
+            {% endif %}
+            | <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
         </li>
-      {% endfor %}
+        {% endfor %}
     </ul>
   {% else %}
     <p>No lessons available yet.</p>
