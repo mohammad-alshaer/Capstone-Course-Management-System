@@ -1,0 +1,24 @@
+{% extends "main_app/base.html" %}
+
+{% block head %}
+<title>All Lessons</title>
+{% endblock head %}
+
+{% block content %}
+  <h1>All Lessons</h1>
+
+  {% if lessons %}
+    <ul>
+      {% for lesson in lessons %}
+        <li>
+          <strong>{{ lesson.title }}</strong> — {{ lesson.course.title }} 
+          {% if lesson.chapter_no %}
+            (Chapter {{ lesson.chapter_no }})
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No lessons available yet.</p>
+  {% endif %}
+{% endblock content %}
