@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.views.generic import ListView, CreateView, UpdateView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 
 from .models import Course
@@ -36,3 +36,8 @@ class CourseUpdateView(UpdateView):
         context = super().get_context_data(**kwargs)
         context['action'] = 'Update'
         return context
+    
+class CourseDeleteView(DeleteView):
+    model = Course
+    template_name = 'courses/course-confirm-delete.html'
+    success_url = reverse_lazy('course_list')
