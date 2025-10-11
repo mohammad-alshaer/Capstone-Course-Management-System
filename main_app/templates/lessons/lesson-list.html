@@ -16,6 +16,7 @@
             (Chapter {{ lesson.chapter_no }})
             {% endif %}
             | <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
+            | <a href="{% url 'lesson_delete' lesson.id %}">Delete</a>
         </li>
         {% endfor %}
     </ul>
