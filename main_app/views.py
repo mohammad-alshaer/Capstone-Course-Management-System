@@ -2,8 +2,8 @@ from django.shortcuts import render
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from django.urls import reverse_lazy
 
-from .models import Course, Lesson
-from .forms import CourseForm, LessonForm
+from .models import Course, Lesson, Enrollment
+from .forms import CourseForm, LessonForm, EnrollmentForm
 # Create your views here.
 
 # Homepage
@@ -92,3 +92,11 @@ class LessonDetailView(DetailView):
     template_name = 'lessons/lesson-details.html'
     context_object_name = 'lesson'
 
+
+
+
+# Enrollment
+class EnrollmentListView(ListView):
+    model = Enrollment
+    template_name = 'enrollments/enrollment-list.html'
+    context_object_name = 'enrollments'

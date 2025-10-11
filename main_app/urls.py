@@ -22,4 +22,9 @@ urlpatterns = [
     path('lessons/<int:pk>/', views.LessonDetailView.as_view(), name='lesson_details'),
 
 
+
+    # Enrollment
+    path('enrollments/', views.EnrollmentListView.as_view(), name='enrollment_list'),
+    
+
 ]
