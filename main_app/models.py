@@ -59,7 +59,6 @@ class Enrollment(models.Model):
         on_delete=models.CASCADE,
         related_name="enrollments"
     )
-    username = models.CharField(max_length=150, blank=True)
 
     class Meta:
         db_table = "course_students"
