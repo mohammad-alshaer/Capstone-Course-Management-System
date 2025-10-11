@@ -14,3 +14,14 @@ class CourseListView(ListView):
     template_name = 'courses/course-list.html' 
     context_object_name = 'courses'
 
+
+class CourseCreateView(CreateView):
+    model = Course
+    form_class = CourseForm
+    template_name = 'courses/course-form.html'
+    success_url = reverse_lazy('course_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['action'] = 'Create'
+        return context
