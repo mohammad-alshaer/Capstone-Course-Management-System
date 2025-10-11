@@ -1,0 +1,21 @@
+{% extends "main_app/base.html" %}
+
+{% block head %}
+<title>All Enrollments</title>
+{% endblock head %}
+
+{% block content %}
+  <h1>All Enrollments</h1>
+
+  {% if enrollments %}
+    <ul>
+      {% for enrollment in enrollments %}
+        <li>
+          <strong>{{ enrollment.student.username }}</strong> → {{ enrollment.course.title }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No enrollments yet.</p>
+  {% endif %}
+{% endblock content %}
