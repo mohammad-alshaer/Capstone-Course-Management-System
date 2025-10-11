@@ -39,5 +39,5 @@ class CourseUpdateView(UpdateView):
     
 class CourseDeleteView(DeleteView):
     model = Course
-    template_name = 'courses/course-confirm-delete.html'
+    template_name = 'courses/course-delete.html'
     success_url = reverse_lazy('course_list')
