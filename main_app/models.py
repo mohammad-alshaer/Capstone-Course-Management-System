@@ -46,3 +46,23 @@ class Lesson(models.Model):
     def __str__(self):
         prefix = f"Chapter {self.chapter_no} - " if self.chapter_no else ""
         return f"{prefix}{self.title}"
+    
+
+class Enrollment(models.Model):
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name="enrollments"
+    )
+    student = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="enrollments"
+    )
+    username = models.CharField(max_length=150, blank=True)
+
+    class Meta:
+        db_table = "course_students"
+
+    def __str__(self):
+        return f"{self.student.username} → {self.course.title}"
