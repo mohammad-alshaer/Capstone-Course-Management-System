@@ -19,6 +19,7 @@ urlpatterns = [
     path('lessons/create/', views.LessonCreateView.as_view(), name='lesson_create'),
     path('lessons/<int:pk>/edit/', views.LessonUpdateView.as_view(), name='lesson_update'),
     path('lessons/<int:pk>/delete/', views.LessonDeleteView.as_view(), name='lesson_delete'),
+    path('lessons/<int:pk>/', views.LessonDetailView.as_view(), name='lesson_details'),
 
 
 ]

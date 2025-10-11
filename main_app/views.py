@@ -86,3 +86,9 @@ class LessonDeleteView(DeleteView):
     model = Lesson
     template_name = 'lessons/lesson-delete.html'
     success_url = reverse_lazy('lesson_list')
+
+class LessonDetailView(DetailView):
+    model = Lesson
+    template_name = 'lessons/lesson-details.html'
+    context_object_name = 'lesson'
+
