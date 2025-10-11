@@ -5,6 +5,7 @@ urlpatterns = [
     # homepage:
     path('', views.homepage, name='homepage'),
 
+
     # Course:
     path('courses/', views.CourseListView.as_view(), name='course_list'),
     path('courses/create/', views.CourseCreateView.as_view(), name='course_create'),
@@ -12,4 +13,7 @@ urlpatterns = [
     path('courses/<int:pk>/delete/', views.CourseDeleteView.as_view(), name='course_delete'),
     path('courses/<int:pk>/', views.CourseDetailView.as_view(), name='course_details'),
 
+
+    # Lesson
+    path('lessons/', views.LessonListView.as_view(), name='lesson_list'),
 ]
