@@ -25,3 +25,14 @@ class CourseCreateView(CreateView):
         context = super().get_context_data(**kwargs)
         context['action'] = 'Create'
         return context
+
+class CourseUpdateView(UpdateView):
+    model = Course
+    form_class = CourseForm
+    template_name = 'courses/course-form.html'
+    success_url = reverse_lazy('course_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['action'] = 'Update'
+        return context
