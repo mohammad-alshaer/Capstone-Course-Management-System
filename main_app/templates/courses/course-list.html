@@ -1,0 +1,21 @@
+{% extends "main_app/base.html" %}
+
+{% block head %}
+<title>All Courses</title>
+{% endblock head %}
+
+{% block content %}
+  <h1>All Courses</h1>
+
+  {% if courses %}
+    <ul>
+      {% for course in courses %}
+        <li>
+          <strong>{{ course.title }}</strong> — {{ course.description }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No courses available yet.</p>
+  {% endif %}
+{% endblock content %}
