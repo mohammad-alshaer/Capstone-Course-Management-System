@@ -7,6 +7,8 @@ from .forms import CourseForm, LessonForm, EnrollmentForm
 
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+
+from django.contrib.auth.mixins import LoginRequiredMixin
 # Create your views here.
 
 # Homepage
@@ -22,7 +24,7 @@ class CourseListView(ListView):
     context_object_name = 'courses'
 
 
-class CourseCreateView(CreateView):
+class CourseCreateView(LoginRequiredMixin, CreateView):
     model = Course
     form_class = CourseForm
     template_name = 'courses/course-form.html'
@@ -33,7 +35,7 @@ class CourseCreateView(CreateView):
         context['action'] = 'Create'
         return context
 
-class CourseUpdateView(UpdateView):
+class CourseUpdateView(LoginRequiredMixin, UpdateView):
     model = Course
     form_class = CourseForm
     template_name = 'courses/course-form.html'
@@ -44,7 +46,7 @@ class CourseUpdateView(UpdateView):
         context['action'] = 'Update'
         return context
     
-class CourseDeleteView(DeleteView):
+class CourseDeleteView(LoginRequiredMixin, DeleteView):
     model = Course
     template_name = 'courses/course-delete.html'
     success_url = reverse_lazy('course_list')
