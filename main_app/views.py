@@ -4,8 +4,10 @@ from django.urls import reverse_lazy
 
 from .models import Course, Lesson, Enrollment
 from .forms import CourseForm, LessonForm, EnrollmentForm
+
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 # Create your views here.
-# Done
 
 # Homepage
 def homepage(request):
@@ -120,3 +122,10 @@ class EnrollmentDeleteView(DeleteView):
 
 
 
+
+# Sign-up
+class SignUpView(CreateView):
+    model = User
+    form_class = UserCreationForm
+    template_name = 'registration/sign-up.html'
+    success_url = reverse_lazy('login')
