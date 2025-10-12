@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 
+# DONE
 urlpatterns = [
     # homepage:
     path('', views.homepage, name='homepage'),

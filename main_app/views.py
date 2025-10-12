@@ -5,6 +5,7 @@ from django.urls import reverse_lazy
 from .models import Course, Lesson, Enrollment
 from .forms import CourseForm, LessonForm, EnrollmentForm
 # Create your views here.
+# Done
 
 # Homepage
 def homepage(request):
