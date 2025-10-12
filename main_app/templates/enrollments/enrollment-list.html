@@ -7,12 +7,18 @@
 {% block content %}
   <h1>All Enrollments</h1>
 
+  {% if user.is_authenticated and not user.instructorprofile.is_instructor %}
+    <p><a href="{% url 'enrollment_create' %}">Enroll in a Course</a></p>
+  {% endif %}
+
   {% if enrollments %}
     <ul>
         {% for enrollment in enrollments %}
         <li>
             <strong>{{ enrollment.student.username }}</strong> → {{ enrollment.course.title }}
-            | <a href="{% url 'enrollment_delete' enrollment.id %}">Unenroll</a>
+            {% if user.is_authenticated and not user.instructorprofile.is_instructor %}
+              | <a href="{% url 'enrollment_delete' enrollment.id %}">Unenroll</a>
+            {% endif %}
         </li>
         {% endfor %}
     </ul>

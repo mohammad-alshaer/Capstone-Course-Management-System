@@ -1,11 +1,15 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+
 {% block head %}
 <title>All Lessons</title>
 {% endblock head %}
 
 {% block content %}
   <h1>All Lessons</h1>
+
+  {% if user.is_authenticated and user.instructorprofile.is_instructor %}
+    <p><a href="{% url 'lesson_create' %}">Create New Lesson</a></p>
+  {% endif %}
 
   {% if lessons %}
     <ul>
@@ -15,9 +19,10 @@
             {% if lesson.chapter_no %}
             (Chapter {{ lesson.chapter_no }})
             {% endif %}
-            <a href="{% url 'lesson_details' lesson.id %}"><strong>{{ lesson.title }}</strong></a> — {{ lesson.course.title }}
-            | <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
-            | <a href="{% url 'lesson_delete' lesson.id %}">Delete</a>
+            {% if user.is_authenticated and user.instructorprofile.is_instructor %}
+              | <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
+              | <a href="{% url 'lesson_delete' lesson.id %}">Delete</a>
+            {% endif %}
         </li>
         {% endfor %}
     </ul>
