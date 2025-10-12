@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 # Create your models here.
-# DONE
 
 class InstructorProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
@@ -66,3 +65,6 @@ class Enrollment(models.Model):
 
     def __str__(self):
         return f"{self.student.username} → {self.course.title}"
+
+
+# Sign up
