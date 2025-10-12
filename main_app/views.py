@@ -86,7 +86,7 @@ class LessonListView(ListView):
     template_name = 'lessons/lesson-list.html'
     context_object_name = 'lessons'
 
-class LessonCreateView(LoginRequiredMixin, CreateView):
+class LessonCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Lesson
     form_class = LessonForm
     template_name = 'lessons/lesson-form.html'
@@ -97,7 +97,14 @@ class LessonCreateView(LoginRequiredMixin, CreateView):
         context['action'] = 'Create'
         return context
     
-class LessonUpdateView(LoginRequiredMixin, UpdateView):
+    def test_func(self):
+        return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
+
+    def handle_no_permission(self):
+        return HttpResponseForbidden("Access denied: only instructors can create lessons.")
+
+    
+class LessonUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = Lesson
     form_class = LessonForm
     template_name = 'lessons/lesson-form.html'
@@ -107,11 +114,25 @@ class LessonUpdateView(LoginRequiredMixin, UpdateView):
         context = super().get_context_data(**kwargs)
         context['action'] = 'Update'
         return context
+    
+    def test_func(self):
+        return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
 
-class LessonDeleteView(LoginRequiredMixin, DeleteView):
+    def handle_no_permission(self):
+        return HttpResponseForbidden("Access denied: only instructors can update lessons.")
+
+
+class LessonDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Lesson
     template_name = 'lessons/lesson-delete.html'
     success_url = reverse_lazy('lesson_list')
+
+
+    def test_func(self):
+        return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
+
+    def handle_no_permission(self):
+        return HttpResponseForbidden("Access denied: only instructors can delete lessons.")
 
 class LessonDetailView(DetailView):
     model = Lesson
