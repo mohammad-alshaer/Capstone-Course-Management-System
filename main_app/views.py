@@ -65,7 +65,7 @@ class LessonListView(ListView):
     template_name = 'lessons/lesson-list.html'
     context_object_name = 'lessons'
 
-class LessonCreateView(CreateView):
+class LessonCreateView(LoginRequiredMixin, CreateView):
     model = Lesson
     form_class = LessonForm
     template_name = 'lessons/lesson-form.html'
@@ -76,7 +76,7 @@ class LessonCreateView(CreateView):
         context['action'] = 'Create'
         return context
     
-class LessonUpdateView(UpdateView):
+class LessonUpdateView(LoginRequiredMixin, UpdateView):
     model = Lesson
     form_class = LessonForm
     template_name = 'lessons/lesson-form.html'
@@ -87,7 +87,7 @@ class LessonUpdateView(UpdateView):
         context['action'] = 'Update'
         return context
 
-class LessonDeleteView(DeleteView):
+class LessonDeleteView(LoginRequiredMixin, DeleteView):
     model = Lesson
     template_name = 'lessons/lesson-delete.html'
     success_url = reverse_lazy('lesson_list')
@@ -101,12 +101,12 @@ class LessonDetailView(DetailView):
 
 
 # Enrollment
-class EnrollmentListView(ListView):
+class EnrollmentListView(LoginRequiredMixin, ListView):
     model = Enrollment
     template_name = 'enrollments/enrollment-list.html'
     context_object_name = 'enrollments'
 
-class EnrollmentCreateView(CreateView):
+class EnrollmentCreateView(LoginRequiredMixin, CreateView):
     model = Enrollment
     form_class = EnrollmentForm
     template_name = 'enrollments/enrollment-form.html'
@@ -117,7 +117,7 @@ class EnrollmentCreateView(CreateView):
         context['action'] = 'Create'
         return context
     
-class EnrollmentDeleteView(DeleteView):
+class EnrollmentDeleteView(LoginRequiredMixin, DeleteView):
     model = Enrollment
     template_name = 'enrollments/enrollment-delete.html'
     success_url = reverse_lazy('enrollment_list')
