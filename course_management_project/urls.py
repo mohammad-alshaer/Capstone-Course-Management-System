@@ -22,5 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('main_app.urls')),
     # authenication path
+    path("auth/", include("django.contrib.auth.urls")),  # <-- THIS: all auth views
 ]
 
