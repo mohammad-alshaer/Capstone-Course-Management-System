@@ -9,6 +9,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.http import HttpResponseForbidden
 # Create your views here.
 
 # Homepage
@@ -33,6 +34,8 @@ class CourseCreateView(LoginRequiredMixin,UserPassesTestMixin, CreateView):
     def test_func(self):
         return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
 
+    def handle_no_permission(self):
+        return HttpResponseForbidden("Access denied: only instructors can create courses.")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
