@@ -8,7 +8,7 @@ from .forms import CourseForm, LessonForm, EnrollmentForm
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 # Create your views here.
 
 # Homepage
@@ -24,11 +24,15 @@ class CourseListView(ListView):
     context_object_name = 'courses'
 
 
-class CourseCreateView(LoginRequiredMixin, CreateView):
+class CourseCreateView(LoginRequiredMixin,UserPassesTestMixin, CreateView):
     model = Course
     form_class = CourseForm
     template_name = 'courses/course-form.html'
     success_url = reverse_lazy('course_list')
+
+    def test_func(self):
+        return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
+
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
