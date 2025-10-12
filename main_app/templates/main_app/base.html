@@ -14,6 +14,9 @@
         <h1>Course Management System</h1>
         <nav>
             <a href="{% url 'homepage' %}">Home</a>
+            <a href="{% url 'course_list' %}">Courses</a>
+            <a href="{% url 'lesson_list' %}">Lessons</a>
+            <a href="{% url 'enrollment_list' %}">Enrollments</a>
 
             {% if user.is_authenticated %}
                 <form method="post" action="{% url 'logout' %}" style="display:inline;">
