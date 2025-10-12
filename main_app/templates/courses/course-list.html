@@ -1,5 +1,5 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+
 {% block head %}
 <title>All Courses</title>
 {% endblock head %}
@@ -7,13 +7,19 @@
 {% block content %}
   <h1>All Courses</h1>
 
+  {% if user.is_authenticated and user.instructorprofile.is_instructor %}
+    <p><a href="{% url 'course_create' %}">Create New Course</a></p>
+  {% endif %}
+
   {% if courses %}
     <ul>
       {% for course in courses %}
         <li>
-            <a href="{% url 'course_details' course.id %}">{{ course.title }}</a> — {{ course.description }}
+          <a href="{% url 'course_details' course.id %}">{{ course.title }}</a> — {{ course.description }}
+          {% if user.is_authenticated and user.instructorprofile.is_instructor %}
             | <a href="{% url 'course_update' course.id %}">Edit</a>
             | <a href="{% url 'course_delete' course.id %}">Delete</a>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>
