@@ -25,24 +25,24 @@ class CourseListView(ListView):
     context_object_name = 'courses'
 
 
-class CourseCreateView(LoginRequiredMixin,UserPassesTestMixin, CreateView):
+class CourseCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Course
     form_class = CourseForm
     template_name = 'courses/course-form.html'
     success_url = reverse_lazy('course_list')
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['action'] = 'Create'
+        return context
+    
     def test_func(self):
         return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
 
     def handle_no_permission(self):
         return HttpResponseForbidden("Access denied: only instructors can create courses.")
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['action'] = 'Create'
-        return context
-
-class CourseUpdateView(LoginRequiredMixin, UpdateView):
+class CourseUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = Course
     form_class = CourseForm
     template_name = 'courses/course-form.html'
@@ -53,10 +53,24 @@ class CourseUpdateView(LoginRequiredMixin, UpdateView):
         context['action'] = 'Update'
         return context
     
-class CourseDeleteView(LoginRequiredMixin, DeleteView):
+    def test_func(self):
+        return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
+
+    def handle_no_permission(self):
+        return HttpResponseForbidden("Access denied: only instructors can edit courses.")
+
+    
+class CourseDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Course
     template_name = 'courses/course-delete.html'
     success_url = reverse_lazy('course_list')
+
+    def test_func(self):
+        return hasattr(self.request.user, 'instructorprofile') and self.request.user.instructorprofile.is_instructor
+
+    def handle_no_permission(self):
+        from django.http import HttpResponseForbidden
+        return HttpResponseForbidden("Access denied: only instructors can delete courses.")
 
 class CourseDetailView(DetailView):
     model = Course
