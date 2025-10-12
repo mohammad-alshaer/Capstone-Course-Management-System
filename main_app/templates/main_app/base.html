@@ -1,5 +1,5 @@
 {% load static %}
-{% comment %} DONE {% endcomment %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,10 +14,20 @@
         <h1>Course Management System</h1>
         <nav>
             <a href="{% url 'homepage' %}">Home</a>
+
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button>Logout</button>
+                </form>
+                <span> | Welcome {{ user.username }}</span>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup</a>
+            {% endif %}
         </nav>
     </header>
 
-    {% block content %}
-    {% endblock content %}
+    {% block content %}{% endblock content %}
 </body>
 </html>
