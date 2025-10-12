@@ -31,4 +31,5 @@ urlpatterns = [
     
 
     # Sign-up
+    path('auth/signup/', views.SignUpView.as_view(), name='signup'),
 ]
