@@ -1,5 +1,8 @@
 from django import forms
 from .models import Course, Lesson, Enrollment
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from .models import InstructorProfile
 # DONE
 
 # Course Form
@@ -40,3 +43,8 @@ class EnrollmentForm(forms.ModelForm):
             'course': {'required': 'Please select a course.'},
             'student': {'required': 'Please select a student.'},
         }
+
+
+
+
+#Sign-up form 
