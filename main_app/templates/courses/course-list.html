@@ -1,24 +1,30 @@
 {% extends "main_app/base.html" %}
+{% load static %}
 
 {% block head %}
 <title>All Courses</title>
+<link rel="stylesheet" href="{% static 'css/course-list.css' %}">
 {% endblock head %}
 
 {% block content %}
+<div class="courses-container">
   <h1>All Courses</h1>
 
   {% if user.is_authenticated and user.instructorprofile.is_instructor %}
-    <p><a href="{% url 'course_create' %}">Create New Course</a></p>
+    <a href="{% url 'course_create' %}" class="create-link">+ Create New Course</a>
   {% endif %}
 
   {% if courses %}
     <ul>
       {% for course in courses %}
         <li>
-          <a href="{% url 'course_details' course.id %}">{{ course.title }}</a> — {{ course.description }}
+          <a href="{% url 'course_details' course.id %}">{{ course.title }}</a>
+          <span>{{ course.description }}</span>
           {% if user.is_authenticated and user.instructorprofile.is_instructor %}
-            | <a href="{% url 'course_update' course.id %}">Edit</a>
-            | <a href="{% url 'course_delete' course.id %}">Delete</a>
+            <div class="actions">
+              <a href="{% url 'course_update' course.id %}">Edit</a> |
+              <a href="{% url 'course_delete' course.id %}">Delete</a>
+            </div>
           {% endif %}
         </li>
       {% endfor %}
@@ -26,4 +32,5 @@
   {% else %}
     <p>No courses available yet.</p>
   {% endif %}
+</div>
 {% endblock content %}

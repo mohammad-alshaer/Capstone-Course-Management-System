@@ -1,14 +1,23 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+{% load static %}
+
+{% block head %}
+<title>Course Details</title>
+<link rel="stylesheet" href="{% static 'css/course-details.css' %}">
+{% endblock head %}
 
 {% block content %}
-  <h1>COURSE DETAILS</h1>
+<div class="course-details-container">
+  <h1>Course Details</h1>
 
   <p><strong>Title:</strong> {{ course.title }}</p>
   <p><strong>Description:</strong> {{ course.description }}</p>
   <p><strong>Instructor:</strong> {{ course.instructor.username }}</p>
 
-  <a href="{% url 'course_update' course.id %}">Edit</a> |
-  <a href="{% url 'course_delete' course.id %}">Delete</a> |
-  <a href="{% url 'course_list' %}">Back to All Courses</a>
+  <div class="details-actions">
+    <a href="{% url 'course_update' course.id %}">Edit</a>
+    <a href="{% url 'course_delete' course.id %}">Delete</a>
+    <a href="{% url 'course_list' %}">Back to All Courses</a>
+  </div>
+</div>
 {% endblock content %}
