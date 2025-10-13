@@ -5,7 +5,7 @@ from django.urls import reverse_lazy
 from .models import Course, Lesson, Enrollment
 from .forms import CourseForm, LessonForm, EnrollmentForm
 
-from django.contrib.auth.forms import UserCreationForm
+from .forms import CustomSignUpForm
 from django.contrib.auth.models import User
 
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -169,7 +169,6 @@ class EnrollmentDeleteView(LoginRequiredMixin, DeleteView):
 
 # Sign-up
 class SignUpView(CreateView):
-    model = User
-    form_class = UserCreationForm
+    form_class = CustomSignUpForm
     template_name = 'registration/sign-up.html'
     success_url = reverse_lazy('login')
