@@ -46,5 +46,15 @@ class EnrollmentForm(forms.ModelForm):
 
 
 
-
 #Sign-up form 
+class CustomSignUpForm(UserCreationForm):
+    is_instructor = forms.BooleanField(required=False, label="I am an instructor")
+
+    class Meta:
+        model = User
+        fields = ['username', 'password1', 'password2', 'is_instructor']
+
+    def save(self, commit=True):
+        user = super().save(commit=commit)
+        InstructorProfile.objects.create(user=user, is_instructor=self.cleaned_data['is_instructor'])
+        return user
