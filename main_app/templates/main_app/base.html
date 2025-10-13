@@ -7,31 +7,40 @@
     <meta charset="UTF-8">
     <title>Course Management</title>
     {% endblock head %}
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 
 <body>
     <header>
-        <h1>Course Management System</h1>
-        <nav>
-            <a href="{% url 'homepage' %}">Home</a>
-            <a href="{% url 'course_list' %}">Courses</a>
-            <a href="{% url 'lesson_list' %}">Lessons</a>
-            <a href="{% url 'enrollment_list' %}">Enrollments</a>
+        <div class="header-title">
+            <h1>Course Management System</h1>
+        </div>
 
-            {% if user.is_authenticated %}
-                <form method="post" action="{% url 'logout' %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button>Logout</button>
-                </form>
-                <span> | Welcome {{ user.username }}</span>
-            {% else %}
-                <a href="{% url 'login' %}">Login</a>
-                <a href="{% url 'signup' %}">Signup</a>
-            {% endif %}
+        <nav class="header-nav">
+            <div class="nav-left">
+                <a href="{% url 'homepage' %}">Home</a>
+                <a href="{% url 'course_list' %}">Courses</a>
+                <a href="{% url 'lesson_list' %}">Lessons</a>
+                <a href="{% url 'enrollment_list' %}">Enrollments</a>
+            </div>
+
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button>Logout</button>
+                    </form>
+                    <span>Welcome {{ user.username }}</span>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'signup' %}">Signup</a>
+                {% endif %}
+            </div>
         </nav>
     </header>
 
-    {% block content %}{% endblock content %}
+    <main class="container">
+        {% block content %}{% endblock content %}
+    </main>
 </body>
 </html>
