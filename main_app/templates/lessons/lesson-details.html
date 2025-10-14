@@ -1,7 +1,14 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+{% load static %}
+
+{% block head %}
+<title>Lesson Details</title>
+<link rel="stylesheet" href="{% static 'css/lesson-details.css' %}">
+{% endblock head %}
+
 {% block content %}
-  <h1>LESSON DETAILS</h1>
+<div class="lesson-details-container">
+  <h1>Lesson Details</h1>
 
   <p><strong>Title:</strong> {{ lesson.title }}</p>
 
@@ -13,7 +20,10 @@
   <p><strong>Content:</strong></p>
   <p>{{ lesson.content }}</p>
 
-  <a href="{% url 'lesson_update' lesson.id %}">Edit</a> |
-  <a href="{% url 'lesson_delete' lesson.id %}">Delete</a> |
-  <a href="{% url 'lesson_list' %}">Back to All Lessons</a>
+  <div class="details-actions">
+    <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
+    <a href="{% url 'lesson_delete' lesson.id %}">Delete</a>
+    <a href="{% url 'lesson_list' %}">Back to All Lessons</a>
+  </div>
+</div>
 {% endblock content %}

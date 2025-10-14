@@ -1,10 +1,13 @@
 {% extends "main_app/base.html" %}
+{% load static %}
 
 {% block head %}
 <title>All Lessons</title>
+<link rel="stylesheet" href="{% static 'css/lesson-list.css' %}">
 {% endblock head %}
 
 {% block content %}
+<div class="lesson-container">
   <h1>All Lessons</h1>
 
   {% if user.is_authenticated and user.instructorprofile.is_instructor %}
@@ -13,20 +16,21 @@
 
   {% if lessons %}
     <ul>
-        {% for lesson in lessons %}
+      {% for lesson in lessons %}
         <li>
-            <strong>{{ lesson.title }}</strong> — {{ lesson.course.title }}
-            {% if lesson.chapter_no %}
+          <strong>{{ lesson.title }}</strong> — {{ lesson.course.title }}
+          {% if lesson.chapter_no %}
             (Chapter {{ lesson.chapter_no }})
-            {% endif %}
-            {% if user.is_authenticated and user.instructorprofile.is_instructor %}
-              | <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
-              | <a href="{% url 'lesson_delete' lesson.id %}">Delete</a>
-            {% endif %}
+          {% endif %}
+          {% if user.is_authenticated and user.instructorprofile.is_instructor %}
+            | <a href="{% url 'lesson_update' lesson.id %}">Edit</a>
+            | <a href="{% url 'lesson_delete' lesson.id %}">Delete</a>
+          {% endif %}
         </li>
-        {% endfor %}
+      {% endfor %}
     </ul>
   {% else %}
     <p>No lessons available yet.</p>
   {% endif %}
+</div>
 {% endblock content %}

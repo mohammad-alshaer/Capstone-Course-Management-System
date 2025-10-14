@@ -1,6 +1,13 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+{% load static %}
+
+{% block head %}
+<title>Delete Lesson</title>
+<link rel="stylesheet" href="{% static 'css/lesson-delete.css' %}">
+{% endblock head %}
+
 {% block content %}
+<div class="delete-container">
   <h1>Delete Lesson</h1>
 
   <p>Are you sure you want to delete <strong>{{ object.title }}</strong>?</p>
@@ -10,4 +17,5 @@
       <button type="submit">Delete</button>
       <a href="{% url 'lesson_list' %}">Cancel</a>
   </form>
+</div>
 {% endblock content %}

@@ -1,0 +1,83 @@
+body {
+  background-color: #f7faff;
+  font-family: Arial, sans-serif;
+  color: #002b5c;
+  margin: 0;
+}
+
+.lesson-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px 40px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.lesson-container h1 {
+  font-size: 28px;
+  text-align: center;
+  color: #003366;
+  border-bottom: 2px solid #0056d6;
+  padding-bottom: 10px;
+  margin-bottom: 25px;
+}
+
+.lesson-container p a {
+  background-color: #0056d6;
+  color: white;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.lesson-container ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.lesson-container li {
+  background: #f1f5ff;
+  padding: 15px 18px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lesson-container li strong {
+  color: #002b5c;
+}
+
+.lesson-container li a {
+  color: #0056d6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lesson-container p {
+  text-align: center;
+  color: #555;
+  font-size: 16px;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .lesson-container {
+    padding: 20px;
+  }
+
+  .lesson-container h1 {
+    font-size: 22px;
+  }
+
+  .lesson-container li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

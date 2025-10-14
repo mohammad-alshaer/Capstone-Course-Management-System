@@ -1,0 +1,80 @@
+body {
+  background-color: #f7faff;
+  font-family: Arial, sans-serif;
+  color: #002b5c;
+  margin: 0;
+}
+
+.lesson-form-container {
+  max-width: 600px;
+  margin: 70px auto;
+  padding: 35px 40px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lesson-form-container h1 {
+  text-align: center;
+  color: #003366;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.lesson-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.lesson-form-container label {
+  font-weight: bold;
+  color: #003366;
+  margin-bottom: 5px;
+}
+
+.lesson-form-container input[type="text"],
+.lesson-form-container textarea,
+.lesson-form-container select {
+  padding: 10px 12px;
+  border: 1px solid #ccd7eb;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #f9fbff;
+}
+
+.lesson-form-container textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.lesson-form-container button {
+  background-color: #0056d6;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.field-error {
+  color: red;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .lesson-form-container {
+    padding: 25px 20px;
+    margin: 40px 10px;
+  }
+
+  .lesson-form-container h1 {
+    font-size: 22px;
+  }
+
+  .lesson-form-container button {
+    font-size: 15px;
+  }
+}
