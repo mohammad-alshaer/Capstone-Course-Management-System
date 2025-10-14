@@ -17,41 +17,29 @@ body {
 
 .home-content {
   max-width: 700px;
-  animation: fadeInUp 0.8s ease forwards;
 }
 
 .home-content h2 {
-  font-size: 2.6rem;
+  font-size: 30px;
   font-weight: 700;
   color: #003366;
   margin-bottom: 20px;
   letter-spacing: 0.5px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .home-content .intro-text {
-  font-size: 1.3rem;
+  font-size: 18px;
   color: #333;
   line-height: 1.7;
   margin-bottom: 20px;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 768px) {
   .home-content h2 {
-    font-size: 2rem;
+    font-size: 24px;
   }
+
   .home-content .intro-text {
-    font-size: 1.1rem;
+    font-size: 16px;
   }
 }

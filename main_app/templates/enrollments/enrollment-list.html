@@ -1,10 +1,13 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+{% load static %}
+
 {% block head %}
 <title>All Enrollments</title>
+<link rel="stylesheet" href="{% static 'css/enrollment-list.css' %}">
 {% endblock head %}
 
 {% block content %}
+<div class="enrollment-container">
   <h1>All Enrollments</h1>
 
   {% if user.is_authenticated and not user.instructorprofile.is_instructor %}
@@ -15,9 +18,11 @@
     <ul>
         {% for enrollment in enrollments %}
         <li>
-            <strong>{{ enrollment.student.username }}</strong> → {{ enrollment.course.title }}
+            <div>
+                <strong>{{ enrollment.student.username }}</strong> → {{ enrollment.course.title }}
+            </div>
             {% if user.is_authenticated and not user.instructorprofile.is_instructor %}
-              | <a href="{% url 'enrollment_delete' enrollment.id %}">Unenroll</a>
+              <a href="{% url 'enrollment_delete' enrollment.id %}">Unenroll</a>
             {% endif %}
         </li>
         {% endfor %}
@@ -25,4 +30,5 @@
   {% else %}
     <p>No enrollments yet.</p>
   {% endif %}
+</div>
 {% endblock content %}

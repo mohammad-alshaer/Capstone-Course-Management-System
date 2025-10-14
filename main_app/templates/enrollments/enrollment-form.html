@@ -1,18 +1,25 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+{% load static %}
+
+{% block head %}
+<title>{{ action }} Enrollment</title>
+<link rel="stylesheet" href="{% static 'css/enrollment-form.css' %}">
+{% endblock head %}
+
 {% block content %}
+<div class="enrollment-form-container">
   <h1>{{ action }} Enrollment</h1>
 
   <form method="post">
       {% csrf_token %}
       {% for field in form %}
-          {{ field.label_tag }}
+          <label>{{ field.label_tag }}</label>
           {{ field }}
           {% for error in field.errors %}
               <div class="field-error">{{ error }}</div>
           {% endfor %}
       {% endfor %}
-
       <button type="submit">{{ action }}</button>
   </form>
+</div>
 {% endblock content %}

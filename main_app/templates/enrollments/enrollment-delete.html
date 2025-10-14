@@ -1,6 +1,13 @@
 {% extends "main_app/base.html" %}
-{% comment %} DONE {% endcomment %}
+{% load static %}
+
+{% block head %}
+<title>Unenroll Student</title>
+<link rel="stylesheet" href="{% static 'css/enrollment-delete.css' %}">
+{% endblock head %}
+
 {% block content %}
+<div class="delete-container">
   <h1>Unenroll Student</h1>
 
   <p>
@@ -14,4 +21,5 @@
       <button type="submit">Unenroll</button>
       <a href="{% url 'enrollment_list' %}">Cancel</a>
   </form>
+</div>
 {% endblock content %}

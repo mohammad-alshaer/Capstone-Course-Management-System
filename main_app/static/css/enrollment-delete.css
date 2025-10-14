@@ -1,0 +1,73 @@
+body {
+  background-color: #f7faff;
+  font-family: Arial, sans-serif;
+  color: #002b5c;
+  margin: 0;
+}
+
+.delete-container {
+  max-width: 550px;
+  margin: 80px auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 40px 30px;
+}
+
+.delete-container h1 {
+  color: #b30000;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.delete-container p {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.delete-container button,
+.delete-container a {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.delete-container button {
+  background-color: #b30000;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-container a {
+  background-color: #0056d6;
+  color: white;
+  margin-left: 10px;
+}
+
+@media (max-width: 768px) {
+  .delete-container {
+    padding: 25px 15px;
+    margin: 60px 10px;
+  }
+
+  .delete-container h1 {
+    font-size: 22px;
+  }
+
+  .delete-container p {
+    font-size: 15px;
+  }
+
+  .delete-container button,
+  .delete-container a {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+  }
+}

@@ -5,7 +5,6 @@ body {
   margin: 0;
 }
 
-/* Container */
 .delete-container {
   max-width: 550px;
   margin: 80px auto;
@@ -16,30 +15,26 @@ body {
   padding: 40px 30px;
 }
 
-/* Heading */
 .delete-container h1 {
   color: #b30000;
-  font-size: 2rem;
+  font-size: 28px;
   margin-bottom: 20px;
 }
 
-/* Message */
 .delete-container p {
   color: #333;
-  font-size: 1.1rem;
+  font-size: 16px;
   margin-bottom: 30px;
 }
 
-/* Buttons */
 .delete-container button,
 .delete-container a {
   display: inline-block;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   padding: 10px 20px;
   border-radius: 6px;
   text-decoration: none;
-  transition: background 0.3s ease;
 }
 
 .delete-container button {
@@ -49,21 +44,12 @@ body {
   cursor: pointer;
 }
 
-.delete-container button:hover {
-  background-color: #990000;
-}
-
 .delete-container a {
   background-color: #0056d6;
   color: white;
   margin-left: 10px;
 }
 
-.delete-container a:hover {
-  background-color: #003fa3;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
   .delete-container {
     padding: 25px 15px;
@@ -71,11 +57,11 @@ body {
   }
 
   .delete-container h1 {
-    font-size: 1.7rem;
+    font-size: 22px;
   }
 
   .delete-container p {
-    font-size: 1rem;
+    font-size: 15px;
   }
 
   .delete-container button,
