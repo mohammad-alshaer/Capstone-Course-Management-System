@@ -6,7 +6,7 @@ body {
 }
 
 .auth-container {
-  max-width: 450px;
+  max-width: 500px;
   margin: 80px auto;
   background: #ffffff;
   border-radius: 10px;
@@ -21,24 +21,28 @@ body {
   margin-bottom: 25px;
 }
 
-.auth-container form {
+.form-fields p {
+  margin-bottom: 15px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
   text-align: left;
 }
 
-.auth-container label {
+.form-fields label {
   font-weight: 600;
   color: #003366;
+  margin-bottom: 5px;
 }
 
-.auth-container input {
+.form-fields input[type="text"],
+.form-fields input[type="password"] {
   padding: 10px;
   border: 1px solid #ccd7eb;
   border-radius: 6px;
   font-size: 16px;
   background-color: #f9fbff;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .auth-container button {
@@ -50,6 +54,8 @@ body {
   padding: 10px;
   border-radius: 6px;
   cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .field-error {
