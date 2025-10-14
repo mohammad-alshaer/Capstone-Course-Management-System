@@ -1,20 +1,35 @@
 {% extends "main_app/base.html" %}
+{% load static %}
 
 {% block head %}
 <title>Signup</title>
+<link rel="stylesheet" href="{% static 'css/sign-up.css' %}">
 {% endblock head %}
 
 {% block content %}
+<div class="auth-container">
   <h1>Signup</h1>
+
   <form method="post">
       {% csrf_token %}
+
       {% for field in form %}
-          {{ field.label_tag }}
-          {{ field }}
+          {% if field.field.widget.input_type == 'checkbox' %}
+              <div class="checkbox-row">
+                  {{ field.label_tag }}
+                  {{ field }}
+              </div>
+          {% else %}
+              {{ field.label_tag }}
+              {{ field }}
+          {% endif %}
+
           {% for error in field.errors %}
               <div class="field-error">{{ error }}</div>
           {% endfor %}
       {% endfor %}
-      <button>Signup</button>
+
+      <button type="submit">Signup</button>
   </form>
+</div>
 {% endblock content %}

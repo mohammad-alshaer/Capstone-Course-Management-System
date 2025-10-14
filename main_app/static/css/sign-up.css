@@ -1,0 +1,96 @@
+body {
+  background-color: #f7faff;
+  font-family: Arial, sans-serif;
+  color: #002b5c;
+  margin: 0;
+}
+
+.auth-container {
+  max-width: 500px;
+  margin: 80px auto;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 40px 30px;
+}
+
+.auth-container h1 {
+  font-size: 28px;
+  color: #003366;
+  margin-bottom: 25px;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.auth-container label {
+  font-weight: 600;
+  color: #003366;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.auth-container input[type="text"],
+.auth-container input[type="password"],
+.auth-container input[type="email"] {
+  padding: 10px;
+  border: 1px solid #ccd7eb;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #f9fbff;
+  width: 100%;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-row label {
+  margin: 0;
+  display: inline;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #0056d6;
+}
+
+.auth-container button {
+  background-color: #0056d6;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.field-error {
+  color: red;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .auth-container {
+    padding: 25px 15px;
+    margin: 50px 10px;
+  }
+
+  .auth-container h1 {
+    font-size: 22px;
+  }
+
+  .auth-container button {
+    font-size: 15px;
+  }
+}
