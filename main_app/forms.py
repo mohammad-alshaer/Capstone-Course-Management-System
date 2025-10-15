@@ -37,7 +37,7 @@ class LessonForm(forms.ModelForm):
 class EnrollmentForm(forms.ModelForm):
     class Meta:
         model = Enrollment
-        fields = ['course', 'student']
+        fields = ['course']
 
         error_messages = {
             'course': {'required': 'Please select a course.'},
