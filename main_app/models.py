@@ -66,5 +66,3 @@ class Enrollment(models.Model):
     def __str__(self):
         return f"{self.student.username} → {self.course.title}"
 
-
-# Sign up
