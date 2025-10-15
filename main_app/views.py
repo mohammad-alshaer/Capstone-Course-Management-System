@@ -167,8 +167,9 @@ class EnrollmentDeleteView(LoginRequiredMixin, DeleteView):
     model = Enrollment
     template_name = 'enrollments/enrollment-delete.html'
     success_url = reverse_lazy('enrollment_list')
-
-
+    
+    def get_queryset(self):
+        return super().get_queryset().filter(student=self.request.user)
 
 
 # Sign-up
